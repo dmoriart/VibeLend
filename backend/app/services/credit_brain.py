@@ -1,4 +1,8 @@
 from pydantic import BaseModel
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .bureau_connector import CreditReport
 
 
 class CreditDecision(BaseModel):
@@ -74,3 +78,28 @@ class CreditBrain:
             rate=self.SUBPRIME_RATE,
             message="Application approved: Subprime rate (fair credit)"
         )
+    
+    def evaluate_credit_report(
+        self,
+        credit_report: 'CreditReport',
+        requested_amount: float
+    ) -> CreditDecision:
+        """
+        Evaluate a loan application using a credit bureau report.
+        
+        This method accepts a CreditReport object from the bureau connector
+        instead of raw credit score and income values.
+        
+        Args:
+            credit_report: CreditReport from bureau connector
+            requested_amount: Requested loan amount
+            
+        Returns:
+            CreditDecision with approval status, interest rate, and message
+        """
+        return self.evaluate(
+            credit_score=credit_report.credit_score,
+            income=credit_report.annual_income,
+            requested_amount=requested_amount
+        )
+

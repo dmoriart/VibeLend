@@ -3,3 +3,8 @@ uvicorn
 sqlmodel
 pydantic
 psycopg2-binary
+faker
+faker-credit-score
+pytesseract
+Pillow
+python-multipart
